@@ -30,90 +30,50 @@ To measure propagation loss and bending losses for two different wavelengths in 
 
 ```
 
-import math
 import matplotlib.pyplot as plt
 
-# Fiber lengths in meters
-L1 = 1
-L2 = 3
+# Data for Propagation Loss
+prop_length = [1, 2, 3, 4]
+prop_out_amp = [1.80, 1.65, 1.50, 1.35]
 
-# -------- 660 nm --------
-V1_660 = 2.00
-V2_660 = 1.65
+# Data for Bending Loss
+bend_diameter = [5, 4, 3, 2]
+bend_out_amp = [1.70, 1.55, 1.20, 0.85]
 
-a_660 = math.log(V1_660 / V2_660) / (L2 - L1)
-db_660 = a_660 * 8.686 * 1000
+# Plotting the Graphs
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
-# -------- 950 nm --------
-V1_950 = 2.00
-V2_950 = 1.75
+# Graph 1: Propagation Loss
+ax1.plot(prop_length, prop_out_amp, marker='o', color='blue')
+ax1.set_title("Propagation Loss")
+ax1.set_xlabel("Fiber Length (m)")
+ax1.set_ylabel("Output Amplitude (V)")
+ax1.grid(True)
 
-a_950 = math.log(V1_950 / V2_950) / (L2 - L1)
-db_950 = a_950 * 8.686 * 1000
+# Graph 2: Bending Loss
+ax2.plot(bend_diameter, bend_out_amp, marker='s', color='red')
+ax2.set_title("Bending Loss")
+ax2.set_xlabel("Bending Diameter (cm)")
+ax2.set_ylabel("Output Amplitude (V)")
+ax2.invert_xaxis() # Inverted so the graph reads left-to-right as you reduce the diameter
+ax2.grid(True)
 
-# Display propagation loss results
-print("EXPERIMENT 1: FIBER OPTIC LOSS")
-print("--------------------------------")
-print("Wavelength: 660 nm")
-print("Attenuation =", round(a_660, 4), "nepers/m")
-print("Loss =", round(db_660, 2), "dB/km")
-
-print("\nWavelength: 950 nm")
-print("Attenuation =", round(a_950, 4), "nepers/m")
-print("Loss =", round(db_950, 2), "dB/km")
-
-# Propagation loss graph
-lengths = [L1, L2]
-
-plt.figure(figsize=(7, 4))
-plt.plot(lengths, [V1_660, V2_660], 'o-', label='660 nm')
-plt.plot(lengths, [V1_950, V2_950], 's-', label='950 nm')
-plt.xlabel("Fiber Length (m)")
-plt.ylabel("Received Voltage (V)")
-plt.title("Propagation Loss in Optical Fiber")
-plt.grid(True)
-plt.legend()
+plt.tight_layout()
 plt.show()
-
-# -------- BENDING LOSS --------
-diameter = [10, 8, 6, 4, 2, 1]
-input_voltage = [2.00] * 6
-output_voltage = [1.95, 1.90, 1.82, 1.65, 1.30, 0.90]
-
-print("\nBENDING LOSS MEASUREMENTS")
-print("--------------------------------")
-print("Diameter(cm)  Input(V)  Output(V)")
-
-for d, vi, vo in zip(diameter, input_voltage, output_voltage):
-    print(f"{d:8}      {vi:.2f}      {vo:.2f}")
-
-# Bending loss graph
-plt.figure(figsize=(7, 4))
-plt.plot(diameter, output_voltage, 'o-', color='blue')
-plt.xlabel("Loop Diameter (cm)")
-plt.ylabel("Received Signal Amplitude (V)")
-plt.title("Bending Loss vs Loop Diameter")
-plt.grid(True)
-plt.gca().invert_xaxis()
-plt.show()
-
-print("\nRESULT:")
-print("Propagation loss and bending loss were simulated.")
-print("Received voltage generally decreases with smaller")
-print("fiber loop diameters.")
 ```
 
 ## OBSERVATION
 
 ### Propagation Loss
-<img width="1361" height="1080" alt="image" src="https://github.com/user-attachments/assets/f120ddcc-b6fe-4a66-a4dc-6d75dd70146a" />
-<img width="886" height="715" alt="image" src="https://github.com/user-attachments/assets/795d8025-7a2e-4bd5-bab4-0ef392cfd445" />
+<img width="876" height="1280" alt="image" src="https://github.com/user-attachments/assets/0266752c-ec78-4a43-bbd7-00b4c249f13e" />
+<img width="1189" height="490" alt="image" src="https://github.com/user-attachments/assets/d944b6d3-4787-4570-bbb5-13d2d569c639" />
+
 
 
 ### Bending Loss
-<img width="1600" height="1398" alt="image" src="https://github.com/user-attachments/assets/39dc70a9-c568-4ee3-84a4-7dc4f627f60e" />
-<img width="1599" height="504" alt="image" src="https://github.com/user-attachments/assets/e6ae50b8-e185-4f8a-ac6d-bb01852cc4d4" />
-<img width="932" height="750" alt="image" src="https://github.com/user-attachments/assets/fc6179d4-6de9-4949-98c8-e29cc0635b3b" />
+<img width="884" height="1280" alt="image" src="https://github.com/user-attachments/assets/b02bd238-dc0e-41c5-9308-b2ba9c2871e9" />
+<img width="1189" height="490" alt="image" src="https://github.com/user-attachments/assets/30f7eca8-054e-417f-b5c2-45775a5e50dd" />
+
 
 ---
 
